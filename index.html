@@ -3,16 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visualizador CRUD em Arquivo - AEDS III</title>
+    <title>Visualizador CRUD em Arquivo — AEDS III</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>Visualizador de CRUD em Arquivo (AEDS III)</h1>
+    <header class="topo">
+        <div>
+            <h1>Visualizador de CRUD em Arquivo</h1>
+            <p>AEDS III — Simulação de armazenamento sequencial em vetor de bytes (LocalStorage)</p>
+        </div>
+        <button id="btn-reset" class="btn btn-perigo" type="button">Limpar Arquivo</button>
     </header>
-    <main>
-        <p>Estrutura inicial do projeto TP4.</p>
+
+    <main class="container">
+        <!-- Painel de Operações CRUD -->
+        <section class="card painel-crud">
+            <h2>Operações no Arquivo</h2>
+
+            <div class="grupo-busca">
+                <input type="number" id="input-id" placeholder="ID do produto (para buscar/alterar/excluir)" min="1">
+                <button id="btn-buscar" class="btn btn-secundario" type="button">Buscar</button>
+            </div>
+
+            <form id="form-produto">
+                <div class="campo">
+                    <label for="input-nome">Nome do Produto</label>
+                    <input type="text" id="input-nome" placeholder="Ex: Teclado Mecânico" required>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="input-preco">Preço (R$)</label>
+                        <input type="number" id="input-preco" step="0.01" min="0" placeholder="Ex: 249.90" required>
+                    </div>
+                    <div class="campo">
+                        <label for="input-gtin">Código (GTIN-13)</label>
+                        <input type="text" id="input-gtin" maxlength="13" placeholder="13 dígitos" required>
+                    </div>
+                </div>
+
+                <div class="acoes">
+                    <button id="btn-incluir" class="btn btn-primario" type="submit">Incluir</button>
+                    <button id="btn-alterar" class="btn btn-aviso" type="button">Alterar</button>
+                    <button id="btn-excluir" class="btn btn-perigo" type="button">Excluir</button>
+                </div>
+            </form>
+
+            <div id="mensagem-status" class="status oculto"></div>
+        </section>
+
+        <!-- Painel de Visualização dos Bytes -->
+        <section class="card painel-bytes">
+            <div class="cabecalho-bytes">
+                <h2>Vetor de Bytes do Arquivo</h2>
+                <span id="info-tamanho" class="badge">0 bytes</span>
+            </div>
+
+            <div class="legenda">
+                <span class="tag tag-cabecalho">Cabeçalho (Último ID)</span>
+                <span class="tag tag-lapide">Lápide</span>
+                <span class="tag tag-tamanho">Tamanho</span>
+                <span class="tag tag-id">ID</span>
+                <span class="tag tag-dados">Campos do Produto</span>
+                <span class="tag tag-excluido">Registro Excluído</span>
+            </div>
+
+            <div id="visualizacao-bytes" class="grade-bytes">
+                <p class="vazio">Nenhum byte gravado ainda. Inclua um produto para visualizar o arquivo.</p>
+            </div>
+        </section>
     </main>
+
     <script src="js/app.js"></script>
 </body>
 </html>
