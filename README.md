@@ -101,19 +101,29 @@ Os bytes são agrupados por registro, cada um com um título que diz a posição
 7. De modo geral, estou satisfeito(a) com a experiência de uso da aplicação.
 
 ### Resultados
-*(Preencher com as médias das respostas dos 10 alunos.)*
+O formulário (Google Forms) recebeu **12 respostas** de alunos que estão cursando AEDs III (5) ou que já cursaram a disciplina (7).
 
-| Item | Afirmação resumida | Média |
-|---|---|---|
-| 1 | Entendimento do armazenamento em bytes | |
-| 2 | Identificação dos campos | |
-| 3 | Clareza da exclusão/alteração | |
-| 4 | Facilidade das funções | |
-| 5 | Clareza das mensagens | |
-| 6 | Intuitividade | |
-| 7 | Satisfação geral | |
+As 2 primeiras respostas foram enviadas antes de o questionário estar completo e só têm as duas primeiras afirmativas. Por isso:
+- os itens 1 e 2 têm 12 respostas;
+- os itens 3 a 7 têm 10 respostas completas.
 
-**Análise:** *(comentário sobre os resultados)*
+| Item | Afirmação resumida | Respostas | Distribuição | Média |
+|---|---|---|---|---|
+| 1 | Entendimento do armazenamento em bytes | 12 | 4 → 2, 5 → 10 | 4,83 |
+| 2 | Identificação dos campos | 12 | 4 → 2, 5 → 10 | 4,83 |
+| 3 | Clareza da exclusão/alteração | 10 | 4 → 1, 5 → 9 | 4,90 |
+| 4 | Facilidade das funções | 10 | 4 → 1, 5 → 9 | 4,90 |
+| 5 | Clareza das mensagens | 10 | 4 → 2, 5 → 8 | 4,80 |
+| 6 | Intuitividade | 10 | 4 → 1, 5 → 9 | 4,90 |
+| 7 | Satisfação geral | 10 | 4 → 1, 5 → 9 | 4,90 |
+
+Nenhuma afirmativa recebeu nota abaixo de 4.
+
+**Análise:** a avaliação foi muito positiva tanto em **utilidade** quanto em **usabilidade**.
+- **Utilidade (itens 1 a 3, médias de 4,83 a 4,90):** os alunos concordam que a visualização ajuda a entender como um registro é armazenado byte a byte, a separar os campos pelas cores e a ver o efeito da exclusão lógica (lápide) e da alteração (regravação no lugar ou no fim do arquivo). Esses conceitos costumam ser abstratos quando se trabalha apenas com arquivos binários em Java.
+- **Usabilidade (itens 4 a 7, médias de 4,80 a 4,90):** a interface foi considerada intuitiva e fácil de usar sem instruções.
+- **Ponto a melhorar:** a nota um pouco menor ficou na clareza das mensagens (4,80). Uma próxima versão poderia detalhar mais os erros e indicar, na própria grade, os bytes alterados pela última operação.
+- **Limitações:** a amostra é pequena e as notas estão concentradas no topo da escala. O resultado deve ser lido como um indício favorável, não como uma medida definitiva.
 
 ## Checklist
 - A página web com a visualização interativa do CRUD de produtos foi criada? **Sim**. Ver `index.html` e `js/`.
