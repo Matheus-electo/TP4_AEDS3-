@@ -127,8 +127,8 @@ Nenhuma afirmativa recebeu nota abaixo de 4.
 
 ## Checklist
 - A página web com a visualização interativa do CRUD de produtos foi criada? **Sim**. Ver `index.html` e `js/`.
-- Há um vídeo de até 5 minutos demonstrando o uso da visualização? **Sim** *(confirmar depois de gravar e inserir o link acima)*
+- Há um vídeo de até 5 minutos demonstrando o uso da visualização? **Sim**. O link está na seção "Links", no início deste relatório.
 - O trabalho foi criado apenas com HTML, CSS e JS? **Sim**. Não usa frameworks; a única biblioteca é a `ByteStream.js` do professor.
-- O relatório do trabalho foi entregue no APC? **Sim** *(confirmar após a entrega)*
+- O relatório do trabalho foi entregue no APC? **Sim**. Em 30/11/2026, foi anexado em PDF à atividade extensionista 1259445 (plano de trabalho 449357, "TP4 - Visualização de arquivos") como registro de informação. O formulário oficial de relatório da atividade só abre de 02/12 a 15/12/2026, conforme o cronograma do plano, e também será preenchido nesse período.
 - O trabalho está completo e funcionando sem erros de execução? **Sim**. Inclusão, busca, alteração (no lugar ou no fim) e exclusão operam diretamente sobre o vetor de bytes.
 - O trabalho é original e não a cópia de um trabalho de outro grupo? **Sim**
