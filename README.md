@@ -71,7 +71,15 @@ Os bytes são agrupados por registro, cada um com um título que diz a posição
 - **Validações:** nome obrigatório, preço ≥ 0, GTIN com exatamente 13 dígitos e ID inteiro positivo. Mensagens de sucesso, aviso e erro aparecem com cores diferentes.
 
 ## Capturas de Tela
-*(Adicionar imagens em `docs/img/`)*
+**Inclusão e busca:** dois produtos gravados e o produto de ID 1 encontrado (registro destacado). Os bytes aparecem coloridos por campo.
+
+![Busca de produto](docs/img/busca.jpg)
+
+**Alteração e exclusão:**
+- O produto 1 ganhou um nome maior. O registro antigo (byte 4) recebeu lápide `*` e o novo foi gravado no fim (byte 90).
+- O produto 2 foi excluído e o registro dele (byte 53) ficou marcado com lápide `*`.
+
+![Alteração e exclusão](docs/img/alteracao-exclusao.jpg)
 
 ## Avaliação com Usuários (Projeto Extensionista)
 
