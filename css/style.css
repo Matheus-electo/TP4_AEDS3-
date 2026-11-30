@@ -172,8 +172,55 @@ input:focus {
 .tag-lapide, .byte-lapide       { background-color: #facc15; }
 .tag-tamanho, .byte-tamanho     { background-color: #fb923c; }
 .tag-id, .byte-id               { background-color: #38bdf8; }
-.tag-dados, .byte-dados         { background-color: #4ade80; }
-.tag-excluido, .byte-excluido   { background-color: #f87171; opacity: 0.65; }
+.tag-nome, .byte-nome           { background-color: #4ade80; }
+.tag-preco, .byte-preco         { background-color: #f472b6; }
+.tag-gtin, .byte-gtin           { background-color: #2dd4bf; }
+.tag-sobra, .byte-sobra         { background-color: #64748b; }
+.tag-excluido                   { background-color: #f87171; opacity: 0.65; }
+.byte-excluido                  { filter: grayscale(0.6); opacity: 0.45; outline: 1px solid #f87171; }
+
+.status-sucesso { border-left-color: #4ade80; }
+.status-erro    { border-left-color: #f87171; color: #fecaca; }
+.status-aviso   { border-left-color: #facc15; }
+.status-info    { border-left-color: #38bdf8; }
+
+.dica {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin: -6px 0 12px;
+}
+
+.registro {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.registro-titulo {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+.registro-bytes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.registro-excluido .registro-titulo { color: #f87171; text-decoration: line-through; }
+.registro-destaque { border-color: #38bdf8; background-color: #172554; }
+
+.byte-celula .hex { line-height: 1; }
+.byte-celula .rotulo {
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 3px;
+    max-width: 36px;
+    overflow: hidden;
+}
 
 .grade-bytes {
     display: flex;

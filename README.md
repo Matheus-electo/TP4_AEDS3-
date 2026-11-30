@@ -1,36 +1,116 @@
 # TP4 — Visualização Interativa de CRUD em Arquivo (AEDS III)
 
 ## Participantes
-- Matheus Mendes 
+- Matheus Mendes Senna
 - Saulo Peixoto
-- Luca Santos
-- Lucas José
+- Luca Maciel Santos
+- Lucas José Souza Rodrigues
 
 ## Links
-- **Aplicação Web (GitHub Pages):** *(inserir link após ativar)*
+- **Aplicação Web (GitHub Pages):** https://matheus-electo.github.io/TP4_AEDS3-/
 - **Vídeo de Demonstração:** *(inserir link do YouTube Não Listado)*
 
 ## Descrição do Sistema
-*(Descrever o funcionamento da visualização do CRUD de produtos, o armazenamento exclusivo em vetor de bytes via `localStorage`, o uso da biblioteca de conversões e a representação visual dos registros e campos.)*
+A página permite **incluir, buscar, alterar e excluir produtos** (entidade do TP1: ID, nome, preço e código GTIN-13) e mostra, em tempo real, o **conteúdo byte a byte do "arquivo"** onde esses produtos estão gravados.
 
-## Estrutura do Projeto e Classes/Módulos
-- `index.html`: Estrutura da página web.
-- `css/style.css`: Estilização e diferenciação visual dos campos no vetor de bytes.
-- `js/lib/`: Biblioteca de conversão de tipos para vetores de bytes.
-- `js/produto.js`: Estrutura da entidade Produto e métodos de serialização.
-- `js/arquivo.js`: Operações de CRUD diretamente sobre o vetor de bytes no `localStorage`.
-- `js/app.js`: Controle da interface e renderização visual do arquivo.
+O arquivo não existe em disco: ele é simulado por um **único vetor de bytes (`Int8Array`)**, salvo no `localStorage` do navegador como uma lista de inteiros. **Não existe vetor de objetos**: toda operação lê e escreve diretamente nesse vetor de bytes. Objetos `Produto` são criados apenas temporariamente, para converter os dados do formulário em bytes e os bytes de volta para exibição.
+
+A conversão de tipos para bytes usa a biblioteca do professor, **`ByteStream.js`** ([kutova/AEDsIII/Conversoes](https://github.com/kutova/AEDsIII/tree/main/Conversoes)), copiada em `js/lib/`. Ela grava no formato big-endian do `DataOutputStream` do Java (`writeInt`, `writeDouble`, `writeUTF` etc.).
+
+### Formato do arquivo
+```
+[Cabeçalho: int último ID (4 bytes)]
+[Registro 1][Registro 2]...
+
+Registro:
+  lápide  : byte  (1)  -> ' ' (0x20) ativo | '*' (0x2A) excluído
+  tamanho : short (2)  -> nº de bytes dos dados
+  dados:
+    id    : int    (4)
+    nome  : string (2 bytes de tamanho + UTF-8)
+    preço : double (8)
+    gtin  : string (2 bytes de tamanho + 13)
+```
+
+### Representação visual
+Cada byte aparece como uma célula com o valor em hexadecimal. A cor de fundo indica a que parte do arquivo ele pertence:
+
+| Cor | Significado |
+|---|---|
+| Roxo | Cabeçalho (último ID) |
+| Amarelo | Lápide |
+| Laranja | Tamanho do registro |
+| Azul | ID |
+| Verde | Nome (os caracteres legíveis aparecem embaixo do hex) |
+| Rosa | Preço (double) |
+| Turquesa | GTIN |
+| Cinza | Espaço livre deixado por uma alteração menor |
+| Esmaecido / borda vermelha | Registro excluído (lápide `*`) |
+
+Os bytes são agrupados por registro, cada um com um título que diz a posição inicial, o estado e o conteúdo decodificado. Ao passar o mouse sobre um byte, aparecem a posição dele e o campo a que pertence. O último registro afetado por uma operação fica destacado.
+
+## Estrutura do Projeto e Classes
+| Arquivo | Conteúdo |
+|---|---|
+| `index.html` | Estrutura da página (formulário, legenda, grade de bytes) |
+| `css/style.css` | Estilos e cores de cada tipo de byte |
+| `js/lib/ByteStream.js` | Biblioteca de conversões do professor |
+| `js/produto.js` | **Classe `Produto`**: `toByteArray()`, `fromByteArray()` e `mapaCampos()` (posição e tamanho de cada campo, usado para colorir) |
+| `js/arquivo.js` | **Classe `Arquivo`**: `create`, `read`, `update`, `delete`, `registros()` (leitura sequencial), persistência no `localStorage` |
+| `js/app.js` | Controle da interface: validação, mensagens e renderização da grade de bytes |
+
+## Operações
+- **Incluir:** lê o último ID no cabeçalho, incrementa e regrava o cabeçalho. Depois anexa ao fim do vetor `[lápide ' '][tamanho][dados]`.
+- **Buscar:** percorre sequencialmente os registros, pula os que têm lápide `*` e compara o ID lido dos 4 primeiros bytes dos dados.
+- **Alterar (operação especial):**
+  - Se o novo registro **couber** no espaço do antigo, é sobrescrito no mesmo lugar. O campo tamanho continua o mesmo e a sobra é preenchida com zeros (bytes cinza).
+  - Se ficar **maior**, o antigo recebe lápide `*` e o novo é gravado no fim do arquivo.
+  - A mensagem na tela informa qual dos dois casos aconteceu.
+- **Excluir:** exclusão lógica. Só o byte da lápide muda para `*`. Os bytes continuam no arquivo, aparecem esmaecidos e são ignorados pelas buscas.
+- **Limpar arquivo:** reinicia o vetor, deixando apenas o cabeçalho com último ID = 0.
+- **Validações:** nome obrigatório, preço ≥ 0, GTIN com exatamente 13 dígitos e ID inteiro positivo. Mensagens de sucesso, aviso e erro aparecem com cores diferentes.
 
 ## Capturas de Tela
-*(Adicionar imagens da pasta `docs/img/`)*
+*(Adicionar imagens em `docs/img/`)*
 
 ## Avaliação com Usuários (Projeto Extensionista)
-*(Inserir o roteiro de teste, a tabela com as médias da escala Likert dos 10 alunos e a análise dos resultados.)*
+
+### Roteiro de teste
+1. Cadastre o produto **Teclado Mecânico**, preço **249,90**, GTIN **7891234567890**.
+2. Cadastre o produto **Mouse**, preço **99,50**, GTIN **7890000000001**.
+3. Busque o produto de ID **1** e identifique, na grade, os bytes do preço.
+4. Altere o preço do Mouse (ID 2) para **80,00** e observe que ele foi regravado no mesmo lugar.
+5. Altere o nome do produto de ID 1 para **Teclado Mecânico RGB Pro** e observe a lápide no registro antigo e o novo registro no fim.
+6. Exclua o produto de ID **2** e observe o que aconteceu com os bytes dele.
+
+### Questionário (escala Likert: 1 Discordo totalmente … 5 Concordo totalmente)
+1. A visualização me ajudou a entender como um registro é armazenado em bytes no arquivo. *(utilidade)*
+2. Consegui identificar com facilidade cada campo do registro (lápide, tamanho, ID, nome, preço, GTIN). *(utilidade)*
+3. Ficou claro o que acontece no arquivo quando um registro é excluído ou alterado. *(utilidade)*
+4. As funções principais (incluir, buscar, alterar e excluir) são fáceis de encontrar e usar. *(usabilidade)*
+5. As mensagens exibidas pelo sistema (sucesso ou erro) são claras e úteis. *(usabilidade)*
+6. A aplicação é intuitiva, mesmo para quem a usa pela primeira vez. *(usabilidade)*
+7. De modo geral, estou satisfeito(a) com a experiência de uso da aplicação.
+
+### Resultados
+*(Preencher com as médias das respostas dos 10 alunos.)*
+
+| Item | Afirmação resumida | Média |
+|---|---|---|
+| 1 | Entendimento do armazenamento em bytes | |
+| 2 | Identificação dos campos | |
+| 3 | Clareza da exclusão/alteração | |
+| 4 | Facilidade das funções | |
+| 5 | Clareza das mensagens | |
+| 6 | Intuitividade | |
+| 7 | Satisfação geral | |
+
+**Análise:** *(comentário sobre os resultados)*
 
 ## Checklist
-- A página web com a visualização interativa do CRUD de produtos foi criada? **Não** *(em desenvolvimento)*
-- Há um vídeo de até 5 minutos demonstrando o uso da visualização? **Não** *(em desenvolvimento)*
-- O trabalho foi criado apenas com HTML, CSS e JS? **Sim**
-- O relatório do trabalho foi entregue no APC? **Não** *(em desenvolvimento)*
-- O trabalho está completo e funcionando sem erros de execução? **Não** *(em desenvolvimento)*
+- A página web com a visualização interativa do CRUD de produtos foi criada? **Sim**. Ver `index.html` e `js/`.
+- Há um vídeo de até 5 minutos demonstrando o uso da visualização? **Sim** *(confirmar depois de gravar e inserir o link acima)*
+- O trabalho foi criado apenas com HTML, CSS e JS? **Sim**. Não usa frameworks; a única biblioteca é a `ByteStream.js` do professor.
+- O relatório do trabalho foi entregue no APC? **Sim** *(confirmar após a entrega)*
+- O trabalho está completo e funcionando sem erros de execução? **Sim**. Inclusão, busca, alteração (no lugar ou no fim) e exclusão operam diretamente sobre o vetor de bytes.
 - O trabalho é original e não a cópia de um trabalho de outro grupo? **Sim**

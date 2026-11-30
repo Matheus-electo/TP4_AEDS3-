@@ -64,9 +64,13 @@
                 <span class="tag tag-lapide">Lápide</span>
                 <span class="tag tag-tamanho">Tamanho</span>
                 <span class="tag tag-id">ID</span>
-                <span class="tag tag-dados">Campos do Produto</span>
+                <span class="tag tag-nome">Nome (string)</span>
+                <span class="tag tag-preco">Preço (double)</span>
+                <span class="tag tag-gtin">GTIN (string)</span>
+                <span class="tag tag-sobra">Espaço livre</span>
                 <span class="tag tag-excluido">Registro Excluído</span>
             </div>
+            <p class="dica">Passe o mouse sobre um byte para ver sua posição e a qual campo ele pertence. Cada célula mostra o valor em hexadecimal.</p>
 
             <div id="visualizacao-bytes" class="grade-bytes">
                 <p class="vazio">Nenhum byte gravado ainda. Inclua um produto para visualizar o arquivo.</p>
@@ -74,6 +78,9 @@
         </section>
     </main>
 
+    <script src="js/lib/ByteStream.js"></script>
+    <script src="js/produto.js"></script>
+    <script src="js/arquivo.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
