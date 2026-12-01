@@ -1,7 +1,7 @@
 # Relatório do TP4 no APC — texto pronto para colar
 
 Atividade extensionista 1259445 · Plano de trabalho 449357 ("TP4 - Visualização de arquivos").
-Formulário do relatório aberto de **02/12/2026 a 15/12/2026**.
+No APC: Disciplina → AEDS III → Relatórios Agendados → "Relatório do projeto" (abre em 01/12/2026).
 
 ## Alunos do grupo
 - Matheus Mendes Senna
