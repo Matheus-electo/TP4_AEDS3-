@@ -8,7 +8,7 @@
 
 ## Links
 - **Aplicação Web (GitHub Pages):** https://matheus-electo.github.io/TP4_AEDS3-/
-- **Vídeo de Demonstração:** *(inserir link do YouTube Não Listado)*
+- **Vídeo de Demonstração:** https://youtu.be/kHpAJrVWt-A
 
 ## Descrição do Sistema
 A página permite **incluir, buscar, alterar e excluir produtos** (entidade do TP1: ID, nome, preço e código GTIN-13) e mostra, em tempo real, o **conteúdo byte a byte do "arquivo"** onde esses produtos estão gravados.
